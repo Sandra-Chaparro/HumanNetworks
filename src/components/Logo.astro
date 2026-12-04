@@ -1,10 +1,9 @@
 ---
-import Icon from './Icon.astro';
 import { site } from '../config/site';
 import { url } from '../utils/url';
 ---
 
 <a class="logo" href={url('/')} aria-label={`${site.name} home`}>
-  <Icon name="logo" size={30} />
+  <img class="logo__mark" src={url('/images/logo-mark.webp')} alt="" width="36" height="36" />
   <span class="logo__word">{site.logoText}</span>
 </a>

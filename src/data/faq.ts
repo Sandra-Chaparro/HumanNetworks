@@ -2,28 +2,33 @@ import type { FAQ } from '../types';
 
 export const faqs: FAQ[] = [
   {
-    question: 'I have never done yoga. Which class should I start with?',
+    question: 'What is Human Networks?',
     answer:
-      'Hatha Foundations and Yin & Restore are ideal first classes. Both move slowly, explain every pose and offer easier options throughout.',
+      'A community focused on genuine human connection. We create spaces and experiences where people can meet, talk openly and build real relationships, in person and at a human pace.',
   },
   {
-    question: 'What should I bring and wear?',
+    question: 'Is this a dating app or a networking group?',
     answer:
-      'Wear comfortable clothes you can stretch in and bring a water bottle. Mats, blocks, straps, bolsters and towels are all provided free of charge.',
+      'No. Human Networks isn’t about finding a partner or growing a professional network. It’s about friendship, belonging and the simple experience of being among people who accept you as you are.',
   },
   {
-    question: 'Can I practice with an injury or health condition?',
+    question: 'Do I need to be outgoing to fit in?',
     answer:
-      'Often, yes. Let your coach know before class so they can adapt poses for you. For recent surgery or serious conditions, please check with your doctor first.',
+      'Not at all. Quiet people, curious people, people who feel a little out of practice: everyone is welcome. You can take part in whatever way feels comfortable to you.',
   },
   {
-    question: 'How do I cancel or reschedule a booking?',
+    question: 'Are you against technology?',
     answer:
-      'Cancel from your account up to four hours before class and the credit returns to you automatically. Late cancellations count as a used class.',
+      'No. Technology does a great deal of good, including helping us stay in touch. We’d like it, AI included, to help us become a better version of ourselves rather than do our living for us. We simply want to make room for what screens can’t do, like being together in person.',
   },
   {
-    question: 'Can I pause my membership while traveling?',
+    question: 'What does it mean to be part of the community?',
     answer:
-      'Yes. Pause for up to eight weeks per year at no cost, and your on-demand library access continues while you are away.',
+      'We believe a community is a group of people who agree to grow together. In practice, that means being consistent, being open and keeping our conversations positive. That doesn’t mean pretending everything is fine; it means not letting complaint pull us all further down.',
+  },
+  {
+    question: 'How can I get involved?',
+    answer:
+      'Start by getting in touch. Tell us a little about yourself, ask a question or share an idea for something you’d like to see. We’ll keep you posted as new experiences take shape.',
   },
 ];

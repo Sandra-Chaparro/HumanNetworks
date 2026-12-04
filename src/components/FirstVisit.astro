@@ -1,17 +1,32 @@
 ---
 import Button from './Button.astro';
 import { visit } from '../data/home';
+import type { CallToAction, VisitStep } from '../types';
+
+/**
+ * Intro + numbered list. Used for "How to Join" (default, labelled "Step 1…")
+ * and "Why Join" (`numbered`, labelled "01.").
+ */
+interface Props {
+  id?: string;
+  content?: { title: string; intro: string; cta?: CallToAction; steps: VisitStep[] };
+  numbered?: boolean;
+  mist?: boolean;
+}
+
+const { id = 'join', content = visit, numbered = false, mist = false } = Astro.props;
+const titleId = `${id}-title`;
 ---
 
-<section class="section" id="visit" aria-labelledby="visit-title">
+<section class:list={['section', { 'section--mist': mist }]} id={id} aria-labelledby={titleId}>
   <div class="container visit">
     <div class="visit__intro">
-      <h2 id="visit-title">{visit.title}</h2>
-      <p>{visit.intro}</p>
-      <Button href={visit.cta.href}>{visit.cta.label}</Button>
+      <h2 id={titleId}>{content.title}</h2>
+      <p>{content.intro}</p>
+      {content.cta && <Button href={content.cta.href}>{content.cta.label}</Button>}
     </div>
-    <ol class="steps">
-      {visit.steps.map((step) => (
+    <ol class:list={['steps', { 'steps--numbered': numbered }]}>
+      {content.steps.map((step) => (
         <li>
           <h3>{step.title}</h3>
           <p>{step.description}</p>

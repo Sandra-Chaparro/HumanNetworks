@@ -1,27 +1,27 @@
 ---
-import type { YogaClass } from '../types';
+import type { Experience } from '../types';
 import Icon from './Icon.astro';
 import { url } from '../utils/url';
 
 interface Props {
-  item: YogaClass;
+  item: Experience;
 }
 
 const { item } = Astro.props;
 ---
 
-<a class="class-card" href={url(item.href ?? '/#schedule')}>
+<a class="class-card" href={url(item.href ?? '/#join')}>
   <div class="class-card__media">
     <img src={url(item.image.src)} alt={item.image.alt} width="900" height="720" loading="lazy" decoding="async" />
-    <span class="tag tag--glass">{item.level}</span>
+    <span class="tag tag--glass">{item.tag}</span>
   </div>
   <div class="class-card__body">
     <div>
       <h3>{item.title}</h3>
       <p>{item.description}</p>
       <div class="class-card__meta">
-        <span><Icon name="clock" size={14} /><span class="sr-only">Duration:</span>{item.duration}</span>
-        <span><Icon name="level" size={14} /><span class="sr-only">Intensity:</span>{item.intensity}</span>
+        <span><Icon name="pin" size={14} /><span class="sr-only">Format:</span>{item.format}</span>
+        <span><Icon name="together" size={14} /><span class="sr-only">Feel:</span>{item.mood}</span>
       </div>
     </div>
     <span class="class-card__go" aria-hidden="true"><Icon name="arrow-up" size={16} /></span>

@@ -1,5 +1,4 @@
 import type { FooterColumn, NavigationItem } from '../types';
-import { classes } from './classes';
 
 /**
  * Primary navigation. Home-page sections use `/#anchor` links so they also
@@ -7,36 +6,38 @@ import { classes } from './classes';
  */
 export const primaryNav: NavigationItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Classes', href: '/#classes' },
-  { label: 'Schedule', href: '/#schedule' },
-  { label: 'Coaches', href: '/#coaches' },
-  { label: 'Pricing', href: '/#pricing' },
-  { label: 'Retreats', href: '/#retreats' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'About', href: '/about' },
+  { label: 'Experiences', href: '/#experiences' },
+  { label: 'Why Join', href: '/#why-join' },
+  { label: 'Journal', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
 
-/** Buttons on the right side of the header. Remove an entry to hide it. */
-export const headerActions = {
-  schedule: { label: 'Schedule', ariaLabel: 'View class schedule', href: '/#schedule' },
-  memberships: { ariaLabel: 'Memberships and class passes', href: '/#pricing' },
+/** Button on the right side of the header. Set to `undefined` to hide it. */
+export const headerAction: { label: string; ariaLabel: string; href: string } | undefined = {
+  label: 'Join Us',
+  ariaLabel: 'Join the Human Networks community',
+  href: '/#join',
 };
 
 export const footerColumns: FooterColumn[] = [
   {
-    title: 'Studio',
+    title: 'Human Networks',
     links: [
-      { label: 'About', href: '/#approach' },
-      { label: 'Coaches', href: '/#coaches' },
-      { label: 'Pricing', href: '/#pricing' },
-      { label: 'Blog', href: '/blog' },
+      { label: 'About Us', href: '/about' },
+      { label: 'Our Principles', href: '/#approach' },
+      { label: 'Experiences', href: '/#experiences' },
       { label: 'FAQ', href: '/#faq' },
-      { label: 'Contact', href: '/contact' },
     ],
   },
   {
-    title: 'Classes',
-    links: classes.slice(0, 5).map((item) => ({ label: item.title, href: '/#classes' })),
+    title: 'Get Involved',
+    links: [
+      { label: 'Why Join', href: '/#why-join' },
+      { label: 'How to Join', href: '/#join' },
+      { label: 'Journal', href: '/blog' },
+      { label: 'Contact', href: '/contact' },
+    ],
   },
 ];
 

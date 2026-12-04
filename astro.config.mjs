@@ -5,12 +5,12 @@ import sitemap from '@astrojs/sitemap';
 /**
  * Site URL used for canonical links, Open Graph tags, the sitemap and RSS.
  * Set SITE_URL in your hosting provider (or a local .env file) — or replace
- * the fallback below with your real domain.
+ * the fallback below with the real Human Networks domain before launch.
  */
-const site = process.env.SITE_URL ?? 'https://yoga-fitness-seven.vercel.app';
+const site = process.env.SITE_URL ?? 'http://localhost:4321';
 
 /**
- * Optional sub-path, e.g. "/yoga-fitness" for a GitHub Pages project site.
+ * Optional sub-path, e.g. "/human-networks" for a GitHub Pages project site.
  * Leave unset when the site is served from the domain root.
  */
 const base = process.env.BASE_PATH ?? '/';

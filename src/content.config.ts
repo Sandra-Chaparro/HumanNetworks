@@ -12,10 +12,10 @@ const blog = defineCollection({
     category: z.string(),
     /** Minutes. Calculated from the article length when omitted. */
     readingTime: z.number().int().positive().optional(),
-    /** Path inside `public/`, e.g. `/images/blog-01.webp`. */
+    /** Path inside `public/`, e.g. `/images/tea-and-book.webp`. */
     image: z.string(),
     imageAlt: z.string(),
-    author: z.string().default('Yoga Fitness Team'),
+    author: z.string().default('Human Networks'),
     tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
   }),

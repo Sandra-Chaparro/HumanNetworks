@@ -5,7 +5,6 @@
 
 /** Names of the symbols defined in `src/components/icons/IconSprite.astro`. */
 export type IconName =
-  | 'logo'
   | 'calendar'
   | 'bag'
   | 'menu'
@@ -14,7 +13,7 @@ export type IconName =
   | 'arrow-right'
   | 'arrow-up'
   | 'focus'
-  | 'lotus'
+  | 'together'
   | 'clock'
   | 'level'
   | 'pin'
@@ -28,7 +27,7 @@ export type IconName =
   | 'phone';
 
 export interface ImageData {
-  /** Path inside `public/`, e.g. `/images/class-hatha.webp`. */
+  /** Path inside `public/`, e.g. `/images/gathering.webp`. */
   src: string;
   /** Describe the image. Use an empty string only for purely decorative images. */
   alt: string;
@@ -71,9 +70,11 @@ export interface SiteConfig {
   isDemo: boolean;
   contact: {
     email: string;
+    /** Leave empty to hide the phone number. */
     phone: string;
     /** `tel:` friendly version of the phone number. */
     phoneHref: string;
+    /** Leave `street` empty to hide the address and map card. */
     address: {
       street: string;
       locality: string;
@@ -131,41 +132,17 @@ export interface CallToAction {
   href: string;
 }
 
-export interface YogaClass {
+export interface Experience {
   title: string;
   description: string;
   image: ImageData;
-  /** Short badge on the image, e.g. "All levels". */
-  level: string;
-  duration: string;
-  intensity: string;
+  /** Short badge on the image, e.g. "Conversation". */
+  tag: string;
+  /** Where or how it happens, e.g. "In person". */
+  format: string;
+  /** The feel of it, e.g. "Unhurried". */
+  mood: string;
   href?: string;
-}
-
-export interface ScheduleItem {
-  time: string;
-  period: 'am' | 'pm';
-  className: string;
-  instructor: string;
-  duration: string;
-  level?: string;
-  bookingUrl?: string;
-}
-
-export interface ScheduleDay {
-  /** Short label for the day button, e.g. "Mon". */
-  short: string;
-  /** Full name used for screen readers and the no-JS fallback. */
-  name: string;
-  classes: ScheduleItem[];
-}
-
-export interface Coach {
-  name: string;
-  role: string;
-  bio?: string;
-  image: ImageData;
-  socials: SocialLink[];
 }
 
 export interface FocusArea {
@@ -178,45 +155,10 @@ export interface FocusArea {
   y: string;
 }
 
+/** One numbered item in a steps list (used for "Why Join" and "How to Join"). */
 export interface VisitStep {
   title: string;
   description: string;
-}
-
-export interface PricingPlan {
-  name: string;
-  description: string;
-  monthlyPrice: number;
-  yearlyPrice: number;
-  features: string[];
-  featured?: boolean;
-  badge?: string;
-  ctaLabel: string;
-  ctaUrl: string;
-}
-
-export interface Testimonial {
-  quote: string;
-  name: string;
-  role: string;
-  image: ImageData;
-}
-
-export interface GalleryImage extends ImageData {
-  caption?: string;
-  href?: string;
-}
-
-export interface Retreat {
-  title: string;
-  description: string;
-  /** ISO date, e.g. `2026-11-14`. */
-  date: string;
-  location: string;
-  image: ImageData;
-  price: string;
-  ctaLabel: string;
-  bookingUrl: string;
 }
 
 export interface FAQ {

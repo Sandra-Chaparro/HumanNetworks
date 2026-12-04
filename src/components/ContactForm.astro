@@ -7,11 +7,11 @@ import { site } from '../config/site';
  * With no endpoint the form validates input but never sends anything.
  */
 const action = site.forms.contactAction;
-const topics = ['A free trial class', 'Memberships', 'Private sessions', 'Retreats & workshops', 'Something else'];
+const topics = ['Joining the community', 'An idea for an activity or gathering', 'Hosting or helping out', 'Collaborating with Human Networks', 'Something else'];
 ---
 
 <div class="form-card">
-  <h2 class="form-card__title" id="contact-form-title">Send Us a Message</h2>
+  <h2 class="form-card__title" id="contact-form-title">Write to Us</h2>
   <p class="form-card__intro">Fields marked with an asterisk (*) are required.</p>
 
   <form
@@ -58,7 +58,7 @@ const topics = ['A free trial class', 'Memberships', 'Private sessions', 'Retrea
 
       <div class="field--full form-actions">
         <button class="btn btn--dark" type="submit">Send Message</button>
-        <p class="form-note">We reply within one working day.</p>
+        <p class="form-note">Every message is read by a real person.</p>
       </div>
       <p class="field--full form-status" role="status" aria-live="polite" data-form-status></p>
     </div>

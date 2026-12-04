@@ -1,0 +1,170 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import StudioCTA from '../components/StudioCTA.astro';
+import { site } from '../config/site';
+import { breadcrumbSchema, organizationSchema } from '../utils/schema';
+import { url } from '../utils/url';
+
+const crumbs = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about/' },
+];
+---
+
+<PageLayout
+  seo={{
+    title: 'About Us',
+    description: `Why ${site.name} exists: our mission, our vision and the five principles behind a community built around genuine human connection.`,
+    image: '/images/two-stones-wide.webp',
+    imageAlt: 'Two smooth stones resting one upon the other in warm light',
+    schema: [organizationSchema(Astro.site), breadcrumbSchema(crumbs, Astro.site)],
+  }}
+  hero={{
+    image: { src: '/images/two-stones-wide.webp', alt: '' },
+    title: 'Why We Exist',
+    words: [{ text: 'Why We' }, { text: 'Exist', serif: true }],
+    lead: 'We have never had more ways to reach each other. Human Networks exists for everything that reaching isn’t quite the same as.',
+    breadcrumbs: crumbs,
+  }}
+>
+  <article class="article container" aria-label="Our story">
+    <div class="prose">
+      <h2>Connected, but not always close</h2>
+      <p>
+        Artificial intelligence, social media and digital platforms are woven into almost every part of our lives. They help us
+        work, learn and stay in touch across distances that once kept people apart. That matters, and we’re grateful for it.
+      </p>
+      <p>
+        But communication and connection aren’t the same thing. We can exchange hundreds of messages in a day and still go to
+        bed feeling unseen. We scroll through carefully curated lives and quietly measure our own against them. Many of us
+        feel a steady pressure to present a version of ourselves that is polished, interesting and sure of itself, even when
+        that isn’t how we feel at all.
+      </p>
+      <p>
+        We believe AI and the tools that follow it should help us become a slightly better version of ourselves, not a smaller
+        one. It’s worth noticing what we hand over without thinking. Many of us can no longer remember the phone numbers of
+        the people closest to us. That may seem minor, but it’s a quiet sign of how much of our lives now happens through a
+        device rather than through each other.
+      </p>
+      <p>
+        Underneath all of it, something hasn’t changed. People still need to be seen, heard, accepted and understood. We still
+        need to belong somewhere, with someone, as we actually are.
+      </p>
+
+      <h2>Bringing people back to each other</h2>
+      <p>
+        Human Networks is a community built around restoring genuine human connection. We want to create welcoming spaces where
+        people can show up as themselves, without the pressure to impress, compete or pretend. Places where friendships develop
+        naturally, conversations go beyond the surface, and being genuine feels easy rather than risky.
+      </p>
+      <p>
+        We do that through the simplest things: shared experiences, real conversations, meaningful interactions and activities
+        that bring people into the same room, at the same table or on the same walk. Nothing about it is complicated. It just
+        asks us to be present.
+      </p>
+      <blockquote><p>Technology can connect us digitally, but it cannot replace the human need to belong.</p></blockquote>
+
+      <h2>Our mission</h2>
+      <p>
+        To create a culture of authentic human connection by bringing people together through meaningful experiences, genuine
+        relationships and a welcoming community where everyone can feel accepted and belong.
+      </p>
+
+      <h2>Our vision</h2>
+      <p>
+        A world where people prioritize genuine relationships, experience life beyond their screens, and feel connected to the
+        people and communities around them.
+      </p>
+      <p>
+        We want to contribute to a society where authenticity is valued over appearances, relationships over digital
+        validation, and human experiences over constant online engagement.
+      </p>
+
+      <h2>What we believe</h2>
+      <p>Everything we do comes back to five principles.</p>
+
+      <h3>Authenticity</h3>
+      <p>
+        You should be free to be yourself without pretending to have a perfect life. Here, nobody needs a highlight reel. The
+        unfinished, uncertain, ordinary parts of us are welcome too.
+      </p>
+
+      <h3>Belonging</h3>
+      <p>
+        Everyone deserves a place where they feel welcomed, accepted and included. Belonging isn’t something you should have
+        to earn by being impressive. It starts the moment you arrive.
+      </p>
+
+      <h3>Human connection</h3>
+      <p>
+        Real conversations, friendships, shared experiences and meaningful relationships matter. They’re not a nice extra in a
+        busy life; for most of us, they’re much of what makes life feel worth living.
+      </p>
+
+      <h3>Presence</h3>
+      <p>
+        We encourage each other to experience life and the people around us, instead of constantly looking at a screen. Not
+        as a rule, and never with judgment, but as an invitation to notice what we might otherwise miss.
+      </p>
+      <p>
+        This matters especially for children. Some kids are so focused on a screen that they barely know what is happening
+        around them. They need the chance to connect with nature and with people, and they learn awareness best from adults
+        who practice it themselves.
+      </p>
+
+      <h3>Emotional well-being</h3>
+      <p>
+        Meaningful relationships can help reduce isolation and support a greater sense of belonging. We aren’t a substitute
+        for professional care, but we can be a place where people feel a little less alone.
+      </p>
+
+      <h2>What gives life meaning</h2>
+      <p>
+        When people talk about what matters most to them, they rarely mention what they own. They talk about family and
+        friends. Those relationships give us meaning and a sense of purpose, and they deserve more of our time and attention
+        than they often get.
+      </p>
+      <p>
+        We feel the same way about the things we make. Something cooked, built, sewn or mended by hand, especially when it’s
+        made together, carries a story that a product from a factory never will. Unique things, made by people, are part of
+        a more human life.
+      </p>
+
+      <h2>What we ask of each other</h2>
+      <blockquote><p>A community is a group of people who agree to grow together.</p></blockquote>
+      <p>
+        Part of growing together is finding your people: the friend whose energy matches yours, the conversations that leave
+        you lighter rather than heavier. Those connections don’t appear on their own. They grow when we commit to a few
+        simple things.
+      </p>
+      <ul>
+        <li><strong>Be consistent.</strong> Keep showing up. Friendships are built over many ordinary moments.</li>
+        <li><strong>Be open.</strong> To new people, to different views and to letting others see who you really are.</li>
+        <li>
+          <strong>Keep conversations positive.</strong> This isn’t about pretending everything is fine; honesty is always
+          welcome. But complaining tends to drown us further, and we would rather help each other up.
+        </li>
+      </ul>
+
+      <h2>What we are, and what we aren’t</h2>
+      <p>
+        Human Networks isn’t a dating platform, a networking group or a conventional social club. We’re not here to help you
+        find a partner, grow your contacts or fill your calendar. And we aren’t against technology; we simply don’t think it
+        can do everything.
+      </p>
+      <p>
+        We are a community for people who want more genuine connection in their lives: a place to belong, not to perform. A
+        place where being yourself is enough.
+      </p>
+
+      <h2>An open invitation</h2>
+      <p>
+        Human Networks will grow through the people who choose to be part of it. If something here resonates with you, we’d
+        love to hear from you, whether you want to join in, ask a question or bring an idea of your own.
+        <a href={url('/contact')}>Say hello</a>, and let’s reconnect, one person at a time.
+      </p>
+    </div>
+  </article>
+
+  <StudioCTA flush={false} />
+</PageLayout>

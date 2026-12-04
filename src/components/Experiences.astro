@@ -1,0 +1,18 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import Button from './Button.astro';
+import ExperienceCard from './ExperienceCard.astro';
+import { experiences } from '../data/experiences';
+import { experiencesSection } from '../data/home';
+---
+
+<section class="section section--mist" id="experiences" aria-labelledby="experiences-title">
+  <div class="container">
+    <SectionHeading id="experiences-title" title={experiencesSection.title} intro={experiencesSection.intro}>
+      {experiencesSection.cta && <Button href={experiencesSection.cta.href} variant="line">{experiencesSection.cta.label}</Button>}
+    </SectionHeading>
+    <div class="classes__grid">
+      {experiences.map((item) => <ExperienceCard item={item} />)}
+    </div>
+  </div>
+</section>

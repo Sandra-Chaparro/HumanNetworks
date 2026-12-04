@@ -2,7 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import MobileMenu from './MobileMenu.astro';
-import { primaryNav, headerActions } from '../data/navigation';
+import { primaryNav, headerAction } from '../data/navigation';
 import { url, currentPath } from '../utils/url';
 
 const path = currentPath(Astro.url.pathname);
@@ -28,14 +28,9 @@ function current(href: string): 'page' | 'true' | undefined {
       ))}
     </nav>
     <div class="header-actions">
-      {headerActions.schedule && (
-        <a class="btn btn--glass" href={url(headerActions.schedule.href)} aria-label={headerActions.schedule.ariaLabel}>
-          <Icon name="calendar" /><span>{headerActions.schedule.label}</span>
-        </a>
-      )}
-      {headerActions.memberships && (
-        <a class="icon-btn btn--glass" href={url(headerActions.memberships.href)} aria-label={headerActions.memberships.ariaLabel}>
-          <Icon name="bag" />
+      {headerAction && (
+        <a class="btn btn--glass" href={url(headerAction.href)} aria-label={headerAction.ariaLabel}>
+          <Icon name="together" /><span>{headerAction.label}</span>
         </a>
       )}
       <MobileMenu />

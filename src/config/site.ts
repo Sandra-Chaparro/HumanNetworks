@@ -1,60 +1,51 @@
 import type { SiteConfig } from '../types';
 
 /**
- * Central site configuration.
+ * Central site configuration for Human Networks.
  *
- * Change your studio name, contact details, opening hours, social links,
- * form endpoints and SEO defaults here. Everything below is fictional demo
- * content — replace it before you launch.
+ * Contact details, social links and form endpoints still need real values
+ * before launch — see the TODO notes below. Anything left empty is hidden
+ * from the site automatically.
  *
  * The production URL is set in `astro.config.mjs` (or the SITE_URL env var).
  */
 export const site: SiteConfig = {
-  name: 'Yoga Fitness',
-  logoText: 'yogafitness',
-  tagline: 'Yoga classes, breathwork & mindful movement',
+  name: 'Human Networks',
+  logoText: 'human networks',
+  tagline: 'Less screen. More human.',
   description:
-    'Yoga Fitness offers guided yoga classes, breathwork, retreats and mobility sessions for every level.',
+    'Human Networks is a community restoring genuine human connection in a digital world, through real conversations, shared experiences and a place to belong.',
   footerAbout:
-    'A neighborhood studio for mindful movement, steady breath and a community that shows up for each other.',
+    'A community built around genuine human connection. A place to belong, not to perform.',
   lang: 'en',
   locale: 'en_US',
 
-  // Demo mode keeps the placeholder address and phone number out of structured data.
+  // Keeps contact details out of structured data until real ones are in place.
+  // Set to `false` once the email below is real.
   isDemo: true,
 
   contact: {
+    // TODO: replace with the real Human Networks inbox.
     email: 'contact@example.com',
-    phone: '+1 (000) 555-0100',
-    phoneHref: '+10005550100',
+    // Optional. Leave empty to hide the phone number everywhere.
+    phone: '',
+    phoneHref: '',
+    // Optional. Leave `street` empty to hide the address and map card.
     address: {
-      street: '123 Maplewood Lane, Suite 4B',
-      locality: 'Springfield',
-      region: 'IL',
-      postalCode: '62704',
-      country: 'USA',
+      street: '',
+      locality: '',
+      region: '',
+      postalCode: '',
+      country: '',
     },
   },
 
-  hours: [
-    {
-      label: 'Mon to Fri',
-      hours: '6:00 to 21:00',
-      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: '06:00',
-      closes: '21:00',
-    },
-    { label: 'Saturday', hours: '7:00 to 18:00', days: ['Saturday'], opens: '07:00', closes: '18:00' },
-    { label: 'Sunday', hours: '8:00 to 14:00', days: ['Sunday'], opens: '08:00', closes: '14:00' },
-  ],
+  // Optional. Leave empty to hide opening hours (e.g. until there is a regular space).
+  hours: [],
 
-  // Replace these with your own profile URLs.
-  socials: [
-    { label: 'Instagram', href: 'https://www.instagram.com/', icon: 'camera' },
-    { label: 'YouTube', href: 'https://www.youtube.com/', icon: 'play' },
-    { label: 'WhatsApp', href: 'https://www.whatsapp.com/', icon: 'chat' },
-    { label: 'Website', href: 'https://example.com/', icon: 'globe' },
-  ],
+  // TODO: add real profile URLs, e.g.
+  // { label: 'Instagram', href: 'https://www.instagram.com/your-handle/', icon: 'camera' },
+  socials: [],
 
   bookingUrl: '/contact',
 
@@ -65,13 +56,13 @@ export const site: SiteConfig = {
   },
 
   seo: {
-    defaultTitle: 'Yoga Fitness | Yoga Classes, Breathwork & Mindful Movement',
+    defaultTitle: 'Human Networks | Less Screen. More Human.',
     titleSeparator: '|',
     ogImage: '/og-default.jpg',
-    ogImageAlt: 'A woman meditating cross-legged in tall grass at sunset',
+    ogImageAlt: 'A group of people sitting together on blankets on a beach at dusk',
     twitterHandle: '',
     themeColor: '#F5F4F1',
   },
 
-  copyright: 'Yoga Fitness. All rights reserved.',
+  copyright: 'Human Networks. All rights reserved.',
 };

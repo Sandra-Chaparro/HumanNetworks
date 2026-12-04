@@ -5,15 +5,15 @@ import { url } from '../utils/url';
 
 const active = Math.min(Math.max(focus.initial, 0), focus.areas.length - 1);
 const total = String(focus.areas.length).padStart(2, '0');
-const count = (i: number) => `Focus ${String(i + 1).padStart(2, '0')} / ${total}`;
+const count = (i: number) => `${String(i + 1).padStart(2, '0')} / ${total}`;
 ---
 
-<section class="section focus" id="focus" aria-labelledby="focus-title" data-focus>
+<section class="section focus" id="presence" aria-labelledby="focus-title" data-focus>
   <div class="container focus__grid">
     <div class="focus__head">
       <h2 id="focus-title">{focus.title}</h2>
       <p>{focus.intro}</p>
-      <div class="focus__tabs" role="tablist" aria-label="Focus areas">
+      <div class="focus__tabs" role="tablist" aria-label="Ways to be present">
         {focus.areas.map((area, i) => (
           <button
             class="focus__tab"
@@ -43,7 +43,7 @@ const count = (i: number) => `Focus ${String(i + 1).padStart(2, '0')} / ${total}
           type="button"
           style={`--x:${area.x};--y:${area.y}`}
           aria-pressed={i === active ? 'true' : 'false'}
-          aria-label={`Show focus: ${area.spot}`}
+          aria-label={`Show: ${area.spot}`}
           data-index={i}
         >
           <Icon name="focus" />
@@ -76,7 +76,7 @@ const count = (i: number) => `Focus ${String(i + 1).padStart(2, '0')} / ${total}
       spots.forEach((spot, i) => spot.setAttribute('aria-pressed', String(i === index)));
       panel?.setAttribute('aria-labelledby', tabs[index].id);
       if (label) label.textContent = tabs[index].querySelector('.focus__tab-title')?.textContent ?? '';
-      if (count) count.textContent = `Focus ${String(index + 1).padStart(2, '0')} / ${total}`;
+      if (count) count.textContent = `${String(index + 1).padStart(2, '0')} / ${total}`;
       if (moveFocus) tabs[index].focus();
     };
 

@@ -17,17 +17,17 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
 <PageLayout
   seo={{
     title: 'Journal',
-    description: 'Practical notes from our coaches on yoga, breathwork, mobility and building habits that last.',
-    image: '/images/page-blog.webp',
-    imageAlt: 'Two smooth stones balanced on a mossy ledge in warm light',
-    schema: [breadcrumbSchema([{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog/' }], Astro.site)],
+    description: 'Reflections from Human Networks on human connection, presence and belonging in a digital age.',
+    image: '/images/two-stones-wide.webp',
+    imageAlt: 'Two smooth stones resting one upon the other in warm light',
+    schema: [breadcrumbSchema([{ name: 'Home', href: '/' }, { name: 'Journal', href: '/blog/' }], Astro.site)],
   }}
   hero={{
-    image: { src: '/images/page-blog.webp', alt: '' },
+    image: { src: '/images/two-stones-wide.webp', alt: '' },
     title: 'The Journal',
     words: [{ text: 'The' }, { text: 'Journal', serif: true }],
-    lead: 'Practical notes from our coaches on movement, breath and building habits that last.',
-    breadcrumbs: [{ name: 'Home', href: '/' }, { name: 'Blog', href: '/blog/' }],
+    lead: 'Reflections on connection, presence and what it means to belong in a digital age.',
+    breadcrumbs: [{ name: 'Home', href: '/' }, { name: 'Journal', href: '/blog/' }],
   }}
 >
   {featured ? (
@@ -57,7 +57,7 @@ const categories = [...new Set(posts.map((p) => p.data.category))];
       {rest.length > 0 && (
         <section class="section section--mist" aria-labelledby="all-posts-title">
           <div class="container">
-            <SectionHeading id="all-posts-title" title="All Articles" intro="Short, practical reads you can put to use on the mat or off it.">
+            <SectionHeading id="all-posts-title" title="All Articles" intro="Short reflections to read slowly, and maybe talk about with someone.">
               <ul class="topics" aria-label="Topics">
                 {categories.map((category) => <li><span class="tag">{category}</span></li>)}
               </ul>

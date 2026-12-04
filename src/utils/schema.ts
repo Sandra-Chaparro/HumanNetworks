@@ -15,40 +15,37 @@ export function websiteSchema(siteUrl: URL | undefined): Json {
 }
 
 /**
- * Studio details for search engines. While `site.isDemo` is true the
- * placeholder address, phone and email are left out on purpose.
+ * Organization details for search engines. While `site.isDemo` is true the
+ * placeholder email is left out on purpose; empty fields are always omitted.
  */
-export function businessSchema(siteUrl: URL | undefined): Json {
+export function organizationSchema(siteUrl: URL | undefined): Json {
   const { contact } = site;
   const schema: Json = {
     '@context': 'https://schema.org',
-    '@type': 'HealthAndBeautyBusiness',
-    '@id': `${absoluteUrl('/', siteUrl)}#business`,
+    '@type': 'Organization',
+    '@id': `${absoluteUrl('/', siteUrl)}#organization`,
     name: site.name,
+    slogan: site.tagline,
     description: site.description,
     url: absoluteUrl('/', siteUrl),
+    logo: absoluteUrl('/icon-192.png', siteUrl),
     image: absoluteUrl(site.seo.ogImage, siteUrl),
-    openingHoursSpecification: site.hours.map((row) => ({
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: row.days,
-      opens: row.opens,
-      closes: row.closes,
-    })),
-    sameAs: site.socials.map((s) => s.href).filter((href) => /^https?:/.test(href)),
   };
+  const sameAs = site.socials.map((s) => s.href).filter((href) => /^https?:/.test(href));
+  if (sameAs.length) schema.sameAs = sameAs;
   if (!site.isDemo) {
-    Object.assign(schema, {
-      email: contact.email,
-      telephone: contact.phoneHref,
-      address: {
+    if (contact.email) schema.email = contact.email;
+    if (contact.phoneHref) schema.telephone = contact.phoneHref;
+    if (contact.address.street) {
+      schema.address = {
         '@type': 'PostalAddress',
         streetAddress: contact.address.street,
         addressLocality: contact.address.locality,
         addressRegion: contact.address.region,
         postalCode: contact.address.postalCode,
         addressCountry: contact.address.country,
-      },
-    });
+      };
+    }
   }
   return schema;
 }

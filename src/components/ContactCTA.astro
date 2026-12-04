@@ -13,7 +13,8 @@ interface Props {
 
 const { showContact = true } = Astro.props;
 const { contact } = site;
-const titleParts = lines(cta.title).map((line) => line.split('{lotus}'));
+const titleParts = lines(cta.title).map((line) => line.split('{mark}'));
+const hasAddress = Boolean(contact.address.street);
 ---
 
 <section class:list={['cta', { 'cta--compact': !showContact }]} id="get-started" aria-labelledby="cta-title">
@@ -25,7 +26,7 @@ const titleParts = lines(cta.title).map((line) => line.split('{lotus}'));
           {i > 0 && <br />}
           {parts.map((part, j) => (
             <>
-              {j > 0 && <span class="lotus-chip" aria-hidden="true"><Icon name="lotus" size={24} /></span>}
+              {j > 0 && <span class="lotus-chip" aria-hidden="true"><Icon name="together" size={24} /></span>}
               {part}
             </>
           ))}
@@ -41,11 +42,17 @@ const titleParts = lines(cta.title).map((line) => line.split('{lotus}'));
         <p class="contact__label">{cta.contactLabel}</p>
         <a class="contact__email" href={`mailto:${contact.email}`}>{contact.email}</a>
       </div>
-      <address>
-        {contact.address.street}<br />
-        {contact.address.locality}, {contact.address.region} {contact.address.postalCode}, {contact.address.country}
-        <a href={`tel:${contact.phoneHref}`}>{phoneText(contact.phone)}</a>
-      </address>
+      {(hasAddress || contact.phone) && (
+        <address>
+          {hasAddress && (
+            <>
+              {contact.address.street}<br />
+              {contact.address.locality}, {contact.address.region} {contact.address.postalCode}, {contact.address.country}
+            </>
+          )}
+          {contact.phone && <a href={`tel:${contact.phoneHref}`}>{phoneText(contact.phone)}</a>}
+        </address>
+      )}
     </div>
   )}
   <div class="marquee" aria-hidden="true">

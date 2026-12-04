@@ -1,19 +1,14 @@
 {
-  "name": "yoga-fitness",
+  "name": "human-networks",
   "type": "module",
   "version": "1.0.0",
   "private": true,
-  "description": "Yoga Fitness — a calm, editorial yoga & wellness studio theme for Astro.",
+  "description": "Human Networks — a community restoring genuine human connection. Less screen. More human.",
   "license": "MIT",
   "keywords": [
     "astro",
-    "astro-theme",
-    "astro-template",
-    "yoga",
-    "wellness",
-    "fitness",
-    "studio",
-    "blog"
+    "community",
+    "human-connection"
   ],
   "engines": {
     "node": ">=22.12.0"

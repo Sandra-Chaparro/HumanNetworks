@@ -4,6 +4,7 @@
 .site-header { position: absolute; inset: 0 0 auto 0; z-index: 20; padding: 40px 0 }
 .site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 24px }
 .logo { display: flex; align-items: center; gap: 10px }
+.logo__mark { width: 36px; height: 36px; border-radius: 9px; flex: none }
 .site-header .logo { color: var(--color-white) }
 .logo__word { font-size: 1.2rem; font-weight: 500; letter-spacing: -.02em }
 .nav { display: flex; gap: 36px }
@@ -146,6 +147,7 @@ html:not(.js) .hotspot { display: none }
 .steps li { counter-increment: step; padding: 32px 32px 32px 0; border-bottom: 1px solid var(--color-line) }
 .steps li:nth-child(even) { padding-left: 32px; padding-right: 0; border-left: 1px solid var(--color-line) }
 .steps li::before { content: "Step " counter(step); display: block; font-size: var(--fs-xs); color: var(--color-muted); margin-bottom: 22px }
+.steps--numbered li::before { content: counter(step, decimal-leading-zero) "." }
 .steps h3 { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.5rem; line-height: 1.15 }
 .steps p { margin-top: 8px; font-size: var(--fs-small); color: var(--color-stone); max-width: 320px }
 
@@ -311,6 +313,7 @@ html:not(.js) .slider-nav { display: none }
 .footer__title { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: 1.25rem; margin-bottom: 16px }
 .footer__links { display: grid; gap: 10px; color: var(--color-stone) }
 .footer__links a:hover { color: var(--color-ink) }
+.footer__statement p { max-width: 260px; margin-bottom: 14px; font-size: var(--fs-small); color: var(--color-stone) }
 .hours { display: grid; gap: 8px; color: var(--color-stone) }
 .hours li { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 8px; border-bottom: 1px dashed var(--color-line) }
 .hours span:last-child { color: var(--color-ink); font-variant-numeric: tabular-nums }
