@@ -14,9 +14,9 @@ export const site: SiteConfig = {
   logoText: 'human networks',
   tagline: 'Less screen. More human.',
   description:
-    'Human Networks is a community restoring genuine human connection in a digital world, through real conversations, shared experiences and a place to belong.',
+    'Human Networks is a local community-building initiative that listens to people, discovers shared interests and creates opportunities for genuine human connection.',
   footerAbout:
-    'A community built around genuine human connection. A place to belong, not to perform.',
+    'A community-building initiative listening to local people and discovering what brings us together. A place to belong, not to perform.',
   lang: 'en',
   locale: 'en_US',
 
@@ -59,10 +59,13 @@ export const site: SiteConfig = {
     defaultTitle: 'Human Networks | Less Screen. More Human.',
     titleSeparator: '|',
     ogImage: '/og-default.jpg',
-    ogImageAlt: 'A group of people sitting together on blankets on a beach at dusk',
+    ogImageAlt: 'A small group of friends sitting together on a hilltop, talking as the sun sets over a lake',
     twitterHandle: '',
     themeColor: '#F5F4F1',
   },
 
   copyright: 'Human Networks. All rights reserved.',
+
+  // Credit shown in the footer's bottom row. Remove to hide it.
+  poweredBy: { label: 'SWITECHAI', href: 'https://www.switechai.com/' },
 };

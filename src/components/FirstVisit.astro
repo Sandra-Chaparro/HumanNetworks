@@ -1,11 +1,11 @@
 ---
 import Button from './Button.astro';
-import { visit } from '../data/home';
+import { getInvolved } from '../data/home';
 import type { CallToAction, VisitStep } from '../types';
 
 /**
- * Intro + numbered list. Used for "How to Join" (default, labelled "Step 1…")
- * and "Why Join" (`numbered`, labelled "01.").
+ * Intro + numbered list. Used for "Get Involved" (default, labelled "Step 1…")
+ * and the three stages (`numbered`, labelled "01.").
  */
 interface Props {
   id?: string;
@@ -14,7 +14,7 @@ interface Props {
   mist?: boolean;
 }
 
-const { id = 'join', content = visit, numbered = false, mist = false } = Astro.props;
+const { id = 'get-involved', content = getInvolved, numbered = false, mist = false } = Astro.props;
 const titleId = `${id}-title`;
 ---
 

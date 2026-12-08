@@ -11,6 +11,8 @@
   --color-line: #E6E4E0;
   --color-mist: #F5F4F1;
   --color-sand: #C9B79C;
+  /* Logo orange (from HNLogo.png) */
+  --color-accent: #E6864F;
   --color-white: #FFFFFF;
   --glass: rgba(255, 255, 255, .16);
   --glass-strong: rgba(255, 255, 255, .28);

@@ -22,6 +22,8 @@
 .hero-wrap { padding: 14px }
 .hero { position: relative; isolation: isolate; min-height: max(660px, calc(100vh - 28px)); min-height: max(660px, calc(100svh - 28px)); border-radius: var(--radius-lg); overflow: hidden; color: var(--color-white); display: flex; flex-direction: column; justify-content: flex-end; background: #8d8676 }
 .hero__bg { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: center 40% }
+/* Home hero: keep the group of friends (right side of the photo) in view on narrower screens. */
+.hero > .hero__bg { object-position: 78% 40% }
 .hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(20, 18, 15, .35) 0%, rgba(20, 18, 15, 0) 30%, rgba(20, 18, 15, .05) 55%, rgba(20, 18, 15, .55) 100%) }
 .hero__inner { position: relative; padding-bottom: clamp(28px, 3.4vw, 44px) }
 .hero__proof { display: flex; align-items: center; gap: 12px; justify-content: flex-end; margin-bottom: 18px }
@@ -296,8 +298,9 @@ html:not(.js) .slider-nav { display: none }
 .marquee { position: relative; overflow: hidden; margin-top: auto; padding: 10px 0 26px; color: var(--color-white); white-space: nowrap; border-top: 1px solid rgba(255, 255, 255, .2) }
 .contact + .marquee { margin-top: 0 }
 .marquee__track { display: inline-flex; animation: marquee 34s linear infinite }
-.marquee span { font-size: clamp(2.2rem, 4.6vw, 4rem); letter-spacing: -.03em; text-transform: uppercase; padding-right: .4em; display: inline-flex; align-items: center; gap: .3em }
-.marquee .serif { text-transform: none }
+/* Styled after the logo lettering: light, widely spaced capitals + orange slanted sans */
+.marquee span { font-family: var(--font-sans); font-size: clamp(2rem, 4.2vw, 3.6rem); font-weight: 300; letter-spacing: .08em; text-transform: uppercase; padding-right: .5em; display: inline-flex; align-items: center; gap: .35em }
+.marquee__em { font-style: italic; font-weight: 400; letter-spacing: .02em; text-transform: none; color: var(--color-accent) }
 @keyframes marquee { to { transform: translateX(-50%) } }
 
 /* =========================================================
@@ -320,6 +323,7 @@ html:not(.js) .slider-nav { display: none }
 .footer__bottom { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 22px 0; border-top: 1px solid var(--color-line); font-size: var(--fs-xs); color: var(--color-stone) }
 .footer__bottom nav { display: flex; gap: 22px }
 .footer__bottom a:hover { color: var(--color-ink) }
+.footer__credit a { color: var(--color-ink); font-weight: 500; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; text-decoration-color: var(--color-sand) }
 .back-to-top { display: inline-flex; align-items: center; gap: 6px }
 .back-to-top svg { transform: rotate(-45deg); transition: transform .25s }
 .back-to-top:hover svg { transform: rotate(-45deg) translate(2px, -2px) }

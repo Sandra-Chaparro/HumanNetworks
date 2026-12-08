@@ -27,7 +27,7 @@ export type IconName =
   | 'phone';
 
 export interface ImageData {
-  /** Path inside `public/`, e.g. `/images/gathering.webp`. */
+  /** Path inside `public/`, e.g. `/images/playdates.webp`. */
   src: string;
   /** Describe the image. Use an empty string only for purely decorative images. */
   alt: string;
@@ -108,6 +108,8 @@ export interface SiteConfig {
     themeColor: string;
   };
   copyright: string;
+  /** Optional "Powered by …" credit in the footer. */
+  poweredBy?: { label: string; href: string };
 }
 
 export interface NavigationItem {

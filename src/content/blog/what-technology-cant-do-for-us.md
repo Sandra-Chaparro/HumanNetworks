@@ -33,7 +33,7 @@ None of these are dramatic. That's partly why they're easy to lose. They don't a
 
 At Human Networks, we think of presence as an invitation rather than a rule. Nobody is going to confiscate your phone or judge you for checking it. We'd simply like to make it easier to choose the people in front of you, more often, without feeling like you're missing something.
 
-Sometimes that looks like a gathering where phones go away for a while. Sometimes it's a conversation circle built around a single good question. Sometimes it's a walk where the only agenda is to walk and talk. The format matters less than the intention behind it.
+That might look like a gathering where phones go away for a while, a conversation circle built around a single good question, or a walk where the only agenda is to walk and talk. We're still listening to learn which of these people want. The format matters less than the intention behind it.
 
 ## Using technology to get back to each other
 

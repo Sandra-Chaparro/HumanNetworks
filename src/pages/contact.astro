@@ -20,16 +20,16 @@ const crumbs = [
 <PageLayout
   seo={{
     title: 'Contact',
-    description: `Get in touch with ${site.name}: ask a question, share an idea or let us know you would like to be part of the community.`,
+    description: `Share your interests with ${site.name}, tell us what feels missing in your community, suggest an idea or ask a question.`,
     image: '/images/gathering-wide.webp',
     imageAlt: 'A group of people sitting together on blankets on a beach at dusk',
     schema: [organizationSchema(Astro.site), breadcrumbSchema(crumbs, Astro.site)],
   }}
   hero={{
     image: { src: '/images/gathering-wide.webp', alt: '' },
-    title: 'Say Hello',
-    words: [{ text: 'Say' }, { text: 'Hello', serif: true }],
-    lead: 'Whether you’d like to join, have a question or simply want to share what drew you here, we’d love to hear from you.',
+    title: 'Join the Conversation',
+    words: [{ text: 'Join the' }, { text: 'Conversation', serif: true }],
+    lead: 'Human Networks is being shaped by what people tell us. Share what you enjoy, what you’d like to see or simply ask a question.',
     breadcrumbs: crumbs,
     imagePosition: 'center 60%',
   }}
@@ -37,8 +37,14 @@ const crumbs = [
   <section class="section" aria-labelledby="contact-details-title">
     <div class="container contact-page">
       <div>
-        <h2 id="contact-details-title">Let’s Talk</h2>
-        <p class="contact-page__intro">There’s no wrong reason to reach out. Tell us a little about yourself, what you’re looking for, or an idea you’d like to see come to life.</p>
+        <h2 id="contact-details-title">We’d Love to Hear From You</h2>
+        <p class="contact-page__intro">There’s no wrong reason to write. If you’re not sure where to start, any of these questions helps us right now:</p>
+        <ul class="contact-page__prompts">
+          <li>What do you enjoy doing but rarely find people to do it with?</li>
+          <li>What do you wish there were more of in your local community?</li>
+          <li>What makes it easier, or harder, to meet new people?</li>
+          <li>What kind of experience would you genuinely show up for?</li>
+        </ul>
 
         <ul class="contact-list">
           {contact.email && (

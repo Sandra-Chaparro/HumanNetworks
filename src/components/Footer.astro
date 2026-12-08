@@ -42,12 +42,17 @@ const year = new Date().getFullYear();
         <div class="footer__statement">
           <h2 class="footer__title">{site.tagline}</h2>
           <p>Technology can connect us digitally. It can’t replace the people around us.</p>
-          <a class="link-arrow" href={url('/contact')}>Say hello <Icon name="arrow-up" size={14} /></a>
+          <a class="link-arrow" href={url('/contact')}>Join the conversation <Icon name="arrow-up" size={14} /></a>
         </div>
       )}
     </div>
     <div class="footer__bottom">
       <p>Copyright &copy; {year} {site.copyright}</p>
+      {site.poweredBy && (
+        <p class="footer__credit">
+          Powered by <a href={site.poweredBy.href} target="_blank" rel="noopener">{site.poweredBy.label}</a>
+        </p>
+      )}
       {legalNav.length > 0 && (
         <nav aria-label="Legal">
           {legalNav.map((link) => <a href={url(link.href)}>{link.label}</a>)}

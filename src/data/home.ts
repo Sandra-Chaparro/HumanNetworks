@@ -2,53 +2,82 @@ import type { CallToAction, FocusArea, HeroWord, ImageData, VisitStep } from '..
 
 /**
  * Copy and images for the home-page sections.
- * The experience cards live in `experiences.ts`, the FAQ in `faq.ts`.
+ * The idea cards live in `experiences.ts`, the FAQ in `faq.ts`.
  * A `\n` inside a title becomes a line break.
+ *
+ * Human Networks is in its Discover stage: listening before building.
+ * Don't describe activities as running until they actually are.
  */
 
 export const hero = {
   /** Words of the display headline, separated by the animated slashes. */
   title: [{ text: 'Less screen.' }, { text: 'More human.', serif: true }] satisfies HeroWord[],
   description:
-    'Human Networks is a community for people who want more genuine connection in their lives: real conversations, shared experiences and a place where being yourself is enough.',
-  cta: { label: 'Join the Community', href: '/#join' } satisfies CallToAction,
-  image: { src: '/images/hero-gathering.webp', alt: 'A group of people sitting together on blankets on a beach at dusk' } satisfies ImageData,
+    'Human Networks is a local community-building initiative for people who value real connection. We’re starting by listening: what you enjoy, what feels missing around you, and what would bring people together.',
+  cta: { label: 'Help Shape Our Community', href: '/#get-involved' } satisfies CallToAction,
+  image: { src: '/images/hero-together.webp', alt: 'A small group of friends sitting together on a hilltop, talking as the sun sets over a lake' } satisfies ImageData,
 };
 
 export const approach = {
-  title: 'More Connected Than Ever.\nStill Longing to Belong.',
+  title: 'Easy to Reach.\nHarder to Truly Know.',
   intro:
-    'Technology has made it easier than ever to reach one another, but not necessarily to know one another. Human Networks exists to bring people back to each other, and it rests on five simple principles.',
+    'Digital tools make it simple to stay in touch, and that matters. But feeling seen, heard and accepted still happens mostly in person, among people who know us. Six principles guide everything Human Networks does.',
   /** Pillars are split in two columns: the first half left of the image, the rest on the right. */
   pillars: [
     { title: 'Authenticity', description: 'Come as you are. No highlight reel, no pretending to have it all figured out.' },
-    { title: 'Belonging', description: 'Everyone deserves a place where they’re welcomed, accepted and included from the first hello.' },
+    { title: 'Belonging', description: 'Everyone deserves to feel welcomed and included, from the first hello.' },
     { title: 'Human Connection', description: 'Real conversations, shared experiences and friendships with room to grow.' },
-    { title: 'Presence', description: 'Looking up from the screen to notice the people and moments right in front of us.' },
-    { title: 'Emotional Well-being', description: 'Meaningful relationships that ease isolation and leave people feeling less alone.' },
+    { title: 'Presence', description: 'Making room for the people and moments in front of us, alongside our digital lives.' },
+    { title: 'Emotional Well-being', description: 'Meaningful relationships can support a sense of belonging and help people feel less alone.' },
+    { title: 'Co-creation', description: 'Building with the community, not just for it. What people tell us shapes what comes next.' },
   ],
   cta: { label: 'Read Our Story', href: '/about' } satisfies CallToAction,
   image: { src: '/images/two-stones.webp', alt: 'Two smooth stones resting one upon the other in warm evening light' } satisfies ImageData,
 };
 
-export const experiencesSection = {
-  title: 'Ways We Come Together',
+/** The three stages. Discover is where Human Networks is today. */
+export const stages = {
+  title: 'Listen First, Then Build',
   intro:
-    'Human Networks is built around experiences like these: simple, in person and made for real conversation. They are a starting point, and we want to shape them with the people who join us.',
+    'Human Networks is growing in three stages. Right now we’re in the first one: getting to know the people around us before deciding what to create.',
+  cta: { label: 'Share Your Interests', href: '/contact' } satisfies CallToAction,
+  steps: [
+    {
+      title: 'Discover · Where we are now',
+      description:
+        'Listening to local people: their interests and hobbies, what they feel is missing nearby, and what makes it hard to meet others or join something new.',
+    },
+    {
+      title: 'Connect · Next',
+      description:
+        'Finding the interests people share, encouraging conversations and trying small, low-pressure ways for people to meet.',
+    },
+    {
+      title: 'Build Together · Later',
+      description:
+        'Creating activities and experiences based on what the community has asked for, and shaping them together as they grow.',
+    },
+  ] satisfies VisitStep[],
+};
+
+export const experiencesSection = {
+  title: 'Ideas We’re Exploring',
+  intro:
+    'These are possibilities, not a schedule. Nothing here is running yet. Tell us which ones you’d genuinely take part in, or what we’ve missed.',
   cta: { label: 'Suggest an Idea', href: '/contact' } satisfies CallToAction,
 };
 
 export const focus = {
   title: 'Being Here, Together',
   intro:
-    'Presence is simple, and surprisingly easy to lose. These are the small habits we try to bring to every moment we share.',
-  image: { src: '/images/by-the-sea.webp', alt: 'A woman sitting on the sand facing the sea, her back to the camera' } satisfies ImageData,
+    'Presence is simple, and easy to lose. These are the habits we hope will shape every conversation and experience Human Networks becomes part of.',
+  image: { src: '/images/conversation.webp', alt: 'A group of women sitting together on a sofa, smiling as they talk' } satisfies ImageData,
   /** Index of the area that is active on page load. */
   initial: 0,
   areas: [
     {
       title: 'Look Up',
-      description: 'Put the phone away for a while. The most interesting thing in the room is usually the person beside you.',
+      description: 'Put the phone away for a while. The most interesting thing in the room is often the person beside you.',
       spot: 'Look up',
       x: '22%',
       y: '38%',
@@ -69,7 +98,7 @@ export const focus = {
     },
     {
       title: 'Notice What’s Around You',
-      description: 'Some children grow up so focused on a screen that they barely notice their surroundings. Being aware, of nature, of neighbors, of the people at the table, is something we can relearn and pass on together.',
+      description: 'It’s easy, for children and adults alike, to become so focused on a screen that we stop noticing our surroundings. Paying attention to nature, neighbors and the people at the table is something we can practice together.',
       spot: 'Notice what’s around you',
       x: '84%',
       y: '62%',
@@ -77,60 +106,61 @@ export const focus = {
   ] satisfies FocusArea[],
 };
 
-export const whyJoin = {
-  title: 'Why Join',
+export const getInvolved = {
+  title: 'Get Involved',
   intro:
-    'A community is a group of people who agree to grow together. Most of us want the same simple things: to be known, to be welcomed, and to spend time with people who are glad we came.',
-  cta: { label: 'Become Part of It', href: '/#join' } satisfies CallToAction,
+    'Human Networks will be shaped by the people who take part. Right now, the most helpful thing you can do is tell us a little about yourself.',
+  cta: { label: 'Join the Conversation', href: '/contact' } satisfies CallToAction,
   steps: [
-    { title: 'No pressure to impress', description: 'Meet people without the weight of social expectations. Nobody here is keeping score.' },
-    { title: 'Find your people', description: 'Somewhere out there is the friend whose energy matches yours. Seeing the same faces over time gives that friendship room to grow.' },
-    { title: 'A genuine welcome', description: 'Whoever you are and wherever you are starting from, you’ll be welcomed and included.' },
-    { title: 'Experiences worth sharing', description: 'Spend time on things that matter, alongside people who chose to be there too.' },
-    { title: 'Conversations that lift', description: 'Go beyond small talk, and keep conversations positive. Complaining tends to pull us further down; growing together lifts us up.' },
-    { title: 'A place to belong', description: 'Not an audience to perform for, but a community to be part of.' },
-  ] satisfies VisitStep[],
-};
-
-export const visit = {
-  title: 'Becoming Part of It',
-  intro:
-    'There’s no application and no perfect moment to start. If something here resonates with you, that’s enough.',
-  cta: { label: 'Say Hello', href: '/contact' } satisfies CallToAction,
-  steps: [
-    { title: 'Reach out', description: 'Send us a short note. Tell us a little about yourself and what drew you to Human Networks.' },
-    { title: 'Come as you are', description: 'There’s nothing to prepare and no one to be. Bring an open mind, and keep showing up: consistency is how friendships form.' },
-    { title: 'Meet in person', description: 'As gatherings and experiences take shape, we’ll invite you to join them, face to face.' },
-    { title: 'Help shape it', description: 'Share an idea, bring a friend or host something of your own. This community grows through its people.' },
+    { title: 'Share your interests', description: 'Tell us what you enjoy, the hobbies you have and the things you’d love to do with other people.' },
+    { title: 'Tell us what’s missing', description: 'What do you wish there were more of where you live? What makes it hard to meet people or try something new?' },
+    { title: 'Suggest an idea', description: 'An activity, a conversation topic, a place worth exploring together. Small ideas are welcome.' },
+    { title: 'Stay connected', description: 'Follow along as we learn. We’ll share what we’re hearing and invite you in as the first experiences take shape.' },
   ] satisfies VisitStep[],
 };
 
 export const faqSection = {
   title: 'Questions, Answered',
-  intro: 'A few honest answers about what Human Networks is, and what it isn’t. If your question isn’t here, just ask.',
-  cta: { label: 'Ask Us Anything', href: '/contact' } satisfies CallToAction,
+  intro: 'A few honest answers about what Human Networks is, where it stands today and what it isn’t. If your question isn’t here, just ask.',
+  cta: { label: 'Ask a Question', href: '/contact' } satisfies CallToAction,
 };
 
 export const journalSection = {
   title: 'From the Journal',
-  intro: 'Reflections on connection, presence and what it means to belong in a digital age.',
+  intro: 'Reflections on belonging, presence and making room for real life alongside digital life.',
   cta: { label: 'Read All Articles', href: '/blog' } satisfies CallToAction,
 };
 
 export const newsletter = {
-  title: 'Stay in Touch',
+  title: 'Follow Our Journey',
   intro:
-    'Occasional notes from Human Networks: reflections, news and invitations as new experiences take shape. No noise, and you can unsubscribe anytime.',
+    'Occasional updates as Human Networks grows: what we’re learning, questions we’re exploring and the first invitations once activities take shape. No noise, and you can unsubscribe anytime.',
   placeholder: 'Your email address',
-  buttonLabel: 'Subscribe',
+  buttonLabel: 'Stay Connected',
 };
 
 export const cta = {
   /** `{mark}` renders the small two-circle chip. */
   title: 'Life Is Meant to Be\nExperienced {mark} Together',
-  intro: 'You don’t have to be anyone other than yourself. Come say hello, and let’s build something more human together.',
-  button: { label: 'Join the Community', href: '/#join' } satisfies CallToAction,
+  intro: 'Human Networks is just beginning, and what it becomes depends on the people who speak up. Tell us what you enjoy and what you’d like to see.',
+  button: { label: 'Tell Us What You’d Like to See', href: '/contact' } satisfies CallToAction,
   contactLabel: 'Write to us',
   image: { src: '/images/above-the-clouds.webp', alt: '' } satisfies ImageData,
-  marquee: { before: 'Less screen.', emphasis: 'More human.' },
+  /**
+   * Phrases scrolling along the bottom of the closing section.
+   * `emphasis` renders in the brand orange, slanted.
+   */
+  marquee: [
+    { before: 'Less screen.', emphasis: 'More human.' },
+    { before: 'Real people.', emphasis: 'Real connections.' },
+    { before: 'Listen first,', emphasis: 'then build.' },
+    { before: 'Share', emphasis: 'your interests.' },
+    { before: 'Discover what', emphasis: 'brings us together.' },
+    { before: 'A place to belong,', emphasis: 'not to perform.' },
+    { before: 'Every age.', emphasis: 'Every background.' },
+    { before: 'Help shape', emphasis: 'your community.' },
+    { before: 'Come', emphasis: 'as you are.' },
+    { before: 'Find', emphasis: 'your people.' },
+    { before: 'Built', emphasis: 'together.' },
+  ],
 };

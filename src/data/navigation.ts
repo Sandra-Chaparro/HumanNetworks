@@ -7,17 +7,17 @@ import type { FooterColumn, NavigationItem } from '../types';
 export const primaryNav: NavigationItem[] = [
   { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
-  { label: 'Experiences', href: '/#experiences' },
-  { label: 'Why Join', href: '/#why-join' },
+  { label: 'Our Approach', href: '/#how-we-grow' },
+  { label: 'Ideas', href: '/#experiences' },
   { label: 'Journal', href: '/blog' },
   { label: 'Contact', href: '/contact' },
 ];
 
 /** Button on the right side of the header. Set to `undefined` to hide it. */
 export const headerAction: { label: string; ariaLabel: string; href: string } | undefined = {
-  label: 'Join Us',
-  ariaLabel: 'Join the Human Networks community',
-  href: '/#join',
+  label: 'Get Involved',
+  ariaLabel: 'Get involved and help shape Human Networks',
+  href: '/#get-involved',
 };
 
 export const footerColumns: FooterColumn[] = [
@@ -26,17 +26,17 @@ export const footerColumns: FooterColumn[] = [
     links: [
       { label: 'About Us', href: '/about' },
       { label: 'Our Principles', href: '/#approach' },
-      { label: 'Experiences', href: '/#experiences' },
+      { label: 'Our Approach', href: '/#how-we-grow' },
       { label: 'FAQ', href: '/#faq' },
     ],
   },
   {
     title: 'Get Involved',
     links: [
-      { label: 'Why Join', href: '/#why-join' },
-      { label: 'How to Join', href: '/#join' },
+      { label: 'Share Your Interests', href: '/contact' },
+      { label: 'Ideas We’re Exploring', href: '/#experiences' },
+      { label: 'Ways to Help', href: '/#get-involved' },
       { label: 'Journal', href: '/blog' },
-      { label: 'Contact', href: '/contact' },
     ],
   },
 ];

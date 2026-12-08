@@ -10,7 +10,7 @@ interface Props {
 const { item } = Astro.props;
 ---
 
-<a class="class-card" href={url(item.href ?? '/#join')}>
+<a class="class-card" href={url(item.href ?? '/contact')}>
   <div class="class-card__media">
     <img src={url(item.image.src)} alt={item.image.alt} width="900" height="720" loading="lazy" decoding="async" />
     <span class="tag tag--glass">{item.tag}</span>

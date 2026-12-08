@@ -9,9 +9,9 @@ interface Props {
 }
 
 const {
-  title = 'Want to Be Part of This?',
+  title = 'Help Shape What Comes Next',
   flush = true,
-  intro = 'Human Networks is a community for people who want more genuine connection in their lives. We’d love to meet you.',
+  intro = 'Human Networks is listening before it builds. Tell us what you enjoy and what you’d like to see, and you’ll help decide what happens next.',
 } = Astro.props;
 ---
 
@@ -23,8 +23,8 @@ const {
         <p>{intro}</p>
       </div>
       <div class="newsletter__actions">
-        <Button href="/#join">Join the Community</Button>
-        <Button href="/contact" variant="line">Get in Touch</Button>
+        <Button href="/contact">Share Your Interests</Button>
+        <Button href="/#get-involved" variant="line">Ways to Get Involved</Button>
       </div>
     </div>
   </div>

@@ -34,7 +34,8 @@ const hasAddress = Boolean(contact.address.street);
       ))}
     </h2>
     <p>{cta.intro}</p>
-    <Button href={cta.button.href}>{cta.button.label}</Button>
+    {/* On the contact page itself, point the button at the form below the hero. */}
+    <Button href={showContact ? cta.button.href : '#contact-form'}>{cta.button.label}</Button>
   </div>
   {showContact && (
     <div class="container contact">
@@ -56,9 +57,9 @@ const hasAddress = Boolean(contact.address.street);
     </div>
   )}
   <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      {Array.from({ length: 6 }, () => (
-        <span>{cta.marquee.before} <em class="serif">{cta.marquee.emphasis}</em><i class="slash"></i></span>
+    <div class="marquee__track" style={`animation-duration:${cta.marquee.length * 11}s`}>
+      {[...cta.marquee, ...cta.marquee].map((item) => (
+        <span>{item.before} <em class="marquee__em">{item.emphasis}</em><i class="slash"></i></span>
       ))}
     </div>
   </div>

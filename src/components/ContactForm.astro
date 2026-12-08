@@ -7,12 +7,12 @@ import { site } from '../config/site';
  * With no endpoint the form validates input but never sends anything.
  */
 const action = site.forms.contactAction;
-const topics = ['Joining the community', 'An idea for an activity or gathering', 'Hosting or helping out', 'Collaborating with Human Networks', 'Something else'];
+const topics = ['Sharing my interests', 'Something I feel is missing locally', 'An idea for an activity or experience', 'Helping shape Human Networks', 'A question about Human Networks', 'Something else'];
 ---
 
 <div class="form-card">
-  <h2 class="form-card__title" id="contact-form-title">Write to Us</h2>
-  <p class="form-card__intro">Fields marked with an asterisk (*) are required.</p>
+  <h2 class="form-card__title" id="contact-form-title">Share Your Interests</h2>
+  <p class="form-card__intro">Sharing doesn’t sign you up for anything. Fields marked with an asterisk (*) are required.</p>
 
   <form
     id="contact-form"
@@ -34,19 +34,16 @@ const topics = ['Joining the community', 'An idea for an activity or gathering',
         <input id="cf-email" name="email" type="email" autocomplete="email" required aria-describedby="cf-email-error" />
         <p class="field__error" id="cf-email-error" data-error-for="cf-email"></p>
       </div>
-      <div class="field">
-        <label for="cf-phone">Phone <span class="field__optional">(optional)</span></label>
-        <input id="cf-phone" name="phone" type="tel" autocomplete="tel" />
-      </div>
-      <div class="field">
-        <label for="cf-topic">I'm asking about</label>
+      <div class="field field--full">
+        <label for="cf-topic">I’d like to share</label>
         <select id="cf-topic" name="topic">
           {topics.map((topic) => <option>{topic}</option>)}
         </select>
       </div>
       <div class="field field--full">
-        <label for="cf-message">Message *</label>
-        <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-error"></textarea>
+        <label for="cf-message">Your message *</label>
+        <textarea id="cf-message" name="message" rows="6" required aria-describedby="cf-message-hint cf-message-error"></textarea>
+        <p class="field__hint" id="cf-message-hint">For example: your interests and hobbies, what you’d like more of nearby, or an idea you’d like to see.</p>
         <p class="field__error" id="cf-message-error" data-error-for="cf-message"></p>
       </div>
 
@@ -57,7 +54,7 @@ const topics = ['Joining the community', 'An idea for an activity or gathering',
       </div>
 
       <div class="field--full form-actions">
-        <button class="btn btn--dark" type="submit">Send Message</button>
+        <button class="btn btn--dark" type="submit">Send</button>
         <p class="form-note">Every message is read by a real person.</p>
       </div>
       <p class="field--full form-status" role="status" aria-live="polite" data-form-status></p>

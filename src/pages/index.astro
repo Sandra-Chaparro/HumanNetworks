@@ -9,7 +9,7 @@ import FAQ from '../components/FAQ.astro';
 import Journal from '../components/Journal.astro';
 import Newsletter from '../components/Newsletter.astro';
 import ContactCTA from '../components/ContactCTA.astro';
-import { whyJoin } from '../data/home';
+import { stages } from '../data/home';
 import { organizationSchema, websiteSchema } from '../utils/schema';
 ---
 
@@ -17,7 +17,7 @@ import { organizationSchema, websiteSchema } from '../utils/schema';
   <Hero />
   <Approach />
   <Experiences />
-  <FirstVisit id="why-join" content={whyJoin} numbered />
+  <FirstVisit id="how-we-grow" content={stages} numbered />
   <Focus />
   <FirstVisit />
   <FAQ />

@@ -2,16 +2,16 @@
 
 **Less screen. More human.**
 
-The website for Human Networks, a community built around restoring genuine human connection in a digital world. Built with [Astro](https://astro.build) on top of the MIT-licensed *Yoga Fitness* theme by Scintillaweb: the design system and components are kept; all content is Human Networks' own.
+The website for Human Networks, a community-building initiative that listens to local people, discovers shared interests and creates opportunities for genuine human connection. It is currently in its **Discover** stage (see `CLAUDE.md`): the site invites people to share interests and ideas, and doesn't present events or programs as running. Built with [Astro](https://astro.build) on top of the MIT-licensed *Yoga Fitness* theme by Scintillaweb: the design system and components are kept; all content is Human Networks' own.
 
 ## Pages
 
 | Route | What's there |
 |---|---|
-| `/` | Hero, why we exist + five principles, ways we come together, why join, being present, how to join, FAQ, latest journal posts, newsletter, closing call to action |
-| `/about` | Our story, mission, vision, principles, what we are and aren't |
+| `/` | Hero, why we exist + six principles, the three stages (Discover, Connect, Build Together), ideas we're exploring, being present, get involved, FAQ, latest journal posts, newsletter, closing call to action |
+| `/about` | Our story, listening before building, mission, vision, principles, what we are and aren't |
 | `/blog` and `/blog/[slug]` | The Journal |
-| `/contact` | Contact details and form |
+| `/contact` | Prompts for sharing interests, contact details and form |
 | 404 | "Lost connection" page |
 
 ## Development
@@ -32,7 +32,7 @@ npm run check     # type check
 - **Site URL** — set the `SITE_URL` environment variable (or the fallback in `astro.config.mjs`) to the real domain. It is used for canonical links, social previews, the sitemap and RSS.
 - **Forms** — the contact and newsletter forms run in demo mode until you add endpoints in `site.forms` (see *Contact form* below).
 - **Social links** — `site.socials` is empty; add real profiles and the icons appear in the footer and on the contact page.
-- **Photography** — the current photos are CC0 stock images inherited from the theme (see *Images*). Replace them with real Human Networks photos as soon as possible.
+- **Photography** — the current photos are CC0 stock images (see *Images*). Replace them with real Human Networks photos as soon as possible.
 - **Optional** — phone, address and opening hours are empty and hidden; fill them in `site.ts` if they ever apply.
 
 ## Where the content lives
@@ -41,8 +41,8 @@ npm run check     # type check
 |---|---|
 | Name, tagline, description, contact, socials, SEO | `src/config/site.ts` |
 | Navigation and footer links | `src/data/navigation.ts` |
-| Homepage section copy (hero, principles, why join, presence, how to join, CTA…) | `src/data/home.ts` |
-| Experience cards | `src/data/experiences.ts` |
+| Homepage section copy (hero, principles, stages, presence, get involved, CTA…) | `src/data/home.ts` |
+| "Ideas we're exploring" cards | `src/data/experiences.ts` |
 | FAQ | `src/data/faq.ts` |
 | About page | `src/pages/about.astro` |
 | Journal articles | `src/content/blog/*.md` |
@@ -51,7 +51,7 @@ npm run check     # type check
 
 ### Content guidelines
 
-- The experiences describe **formats and intentions, not scheduled events**. Add dates, places or sign-up links only once something is actually planned.
+- Human Networks is in its **Discover** stage. The idea cards are **possibilities, not programs**, and are tagged "Idea". Only describe something as available, and add dates, places or sign-up links, once it is actually planned. The full guidelines are in `CLAUDE.md` and `.claude/skills/content.md`.
 - Don't add testimonials, member counts or impact numbers until they are real and permission-granted.
 
 ## Adding a journal article
@@ -108,18 +108,25 @@ Set `SITE_URL` to your production URL (used for canonical links, Open Graph, sit
 
 ## Images
 
-All photographs in `public/images/` are CC0 1.0 Public Domain images from [pxhere.com](https://pxhere.com), inherited from the original theme and renamed. They are placeholders: they show real but unrelated people, so replace them with Human Networks' own photography before launch.
+Apart from one photo supplied by Human Networks (below), the photographs in `public/images/` are **CC0 1.0 Public Domain** images from [pxhere.com](https://pxhere.com), plus two **public-domain** U.S. government photos (National Park Service and U.S. Air Force) from Wikimedia Commons: free for personal and commercial use, no attribution required. The license was checked on each photo's own page. `conversation.webp` is cropped from a photo supplied by Human Networks (`conversation.jpg`); keep a note of where it came from and its license. Files were cropped, resized and converted to WebP (`hero-together.webp` is also mirrored and darkened at the top so the navigation stays legible).
 
 | File | Source |
 |---|---|
-| `gathering.webp`, `gathering-wide.webp`, `hero-gathering.webp`, `../og-default.jpg` | [pxhere.com/en/photo/1058656](https://pxhere.com/en/photo/1058656) |
+| `hero-together.webp`, `../og-default.jpg` | [pxhere.com/en/photo/50916](https://pxhere.com/en/photo/50916) |
+| `playdates.webp` | [Wikimedia Commons: children play parachute games, 120727-F-UA873-163](https://commons.wikimedia.org/wiki/File:Children_from_the_United_States_and_the_United_Kingdom_play_parachute_games_at_the_residence_of_the_U.S._ambassador_to_the_United_Kingdom_in_London,_England_during_a_fitness-themed_event_July_27,_2012_120727-F-UA873-163.jpg) (public domain, U.S. Air Force) |
+| `homeschool-meetup.webp` | [pxhere.com/en/photo/1343130](https://pxhere.com/en/photo/1343130) |
+| `making-together.webp` | [pxhere.com/en/photo/837883](https://pxhere.com/en/photo/837883) |
+| `time-outdoors.webp` | [Wikimedia Commons: 20210817 birding trails DSC03191](https://commons.wikimedia.org/wiki/File:20210817_birding_trails_DSC03191_di_(51433989476).jpg) (public domain, Shenandoah National Park / U.S. National Park Service) |
+| `hands-together.webp` | [pxhere.com/en/photo/954284](https://pxhere.com/en/photo/954284) |
+| `stream-play.webp` | [pxhere.com/en/photo/617101](https://pxhere.com/en/photo/617101) |
+| `gathering-wide.webp` | [pxhere.com/en/photo/1058656](https://pxhere.com/en/photo/1058656) |
 | `tea-and-book.webp` | [pxhere.com/en/photo/956878](https://pxhere.com/en/photo/956878) |
 | `stones-by-water.webp` | [pxhere.com/en/photo/1127997](https://pxhere.com/en/photo/1127997) |
 | `above-the-clouds.webp` | [pxhere.com/en/photo/6169](https://pxhere.com/en/photo/6169) |
-| `sunrise-run.webp` | [pxhere.com/en/photo/915196](https://pxhere.com/en/photo/915196) |
-| `canyon-view.webp` | [pxhere.com/en/photo/1094338](https://pxhere.com/en/photo/1094338) |
 | `two-stones.webp`, `two-stones-wide.webp` | [pxhere.com/en/photo/820708](https://pxhere.com/en/photo/820708) |
-| `by-the-sea.webp` | [pxhere.com/en/photo/1084638](https://pxhere.com/en/photo/1084638) |
+| `conversation.webp` | Supplied by Human Networks (`conversation.jpg`) |
+
+CC0 covers the photographer's copyright. pxhere does not provide model releases, and these photos show real but unrelated people, including children. Replace them with Human Networks' own photos (with parents' permission for any children shown) once you have them.
 
 ## License
 
